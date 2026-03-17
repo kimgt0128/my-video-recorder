@@ -8,7 +8,7 @@
 
 ## 2. 주요 기능 (Key Features)
 
-### 기본 기능
+### 기본 기능ß
 * **실시간 프레임 획득**: `cv.VideoCapture`를 사용하여 웹캠으로부터 영상을 가져옵니다.
 * **동영상 저장**: `cv.VideoWriter`를 사용하여 실시간 영상을 `.avi` 파일로 인코딩하여 저장합니다.
 * **모드 제어 (Preview/Record)**: Space 키를 통해 대기 모드와 녹화 모드를 자유롭게 전환할 수 있습니다.
@@ -36,12 +36,17 @@
 *설명: 대기 상태에서의 안내 UI와 흑백 필터가 적용된 모습입니다.*
 
 ### [녹화 모드 실행]
-![Recording](./screenshot_recording.png)
+![Recording](./image/screen_shot_recording.png)
 *설명: 녹화 중일 때 빨간색 원과 "RECORDING" 문구가 표시되는 화면입니다.*
 
 ### [카운트다운 촬영]
-![Countdown](./screenshot_countdown.png)
-*설명: 사진 촬영 전 중앙에 표시되는 카운트다운 UI입니다.*
+![Filter](./image/screen_shot_filter.png)
+*설명: 흑백 모드 입니다*
+
+### [흑백 모드 및 사진 촬영 기능]
+![Filter](./image/output.gif)
+![Filter](./image/output1.gif)
+*설명: 흑백 모드 상태에서 사진 촬영 기능*
 
 ## 5. 설치 및 실행 (Setup)
 본 프로그램은 **Python 3.9** 환경에서 제작되었습니다.

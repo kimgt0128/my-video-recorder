@@ -32,7 +32,7 @@
 *(주의: 아래 이미지 파일이 저장소에 실제로 존재해야 합니다)*
 
 ### [메인 대기 화면 및 필터 적용]
-![Standby](./screenshot_standby.png)
+![Standby](./image/screen_shot_standby.png)
 *설명: 대기 상태에서의 안내 UI와 흑백 필터가 적용된 모습입니다.*
 
 ### [녹화 모드 실행]
@@ -51,4 +51,3 @@
 python3 -m pip install numpy opencv-python
 
 # 프로그램 실행
-python3 recorder.py

@@ -3,11 +3,16 @@ import numpy as np
 import time
 import os
 
-# 1. 저장 경로 설정: 현재 스크립트 파일이 있는 위치를 기준으로 'photo' 폴더 지정
-# './photo'는 현재 디렉토리 아래의 photo 폴더를 의미하는 상대 경로입니다.
-save_path = './photo'
-if not os.path.exists(save_path):
-    os.makedirs(save_path)
+# 1. 경로 설정: 현재 실행 중인 스크립트(recorder_v3.py)의 위치를 기준으로 폴더 생성
+base_dir = os.path.dirname(os.path.abspath(__file__)) # v3 폴더 경로를 자동으로 찾음
+photo_save_path = os.path.join(base_dir, 'photo')
+video_save_path = os.path.join(base_dir, 'output')
+
+# v3/photo 및 v3/output 폴더가 없으면 각각 생성
+if not os.path.exists(photo_save_path):
+    os.makedirs(photo_save_path)
+if not os.path.exists(video_save_path):
+    os.makedirs(video_save_path)
 
 # 2. 카메라 설정
 cap = cv.VideoCapture(0)
@@ -18,22 +23,22 @@ if not cap.isOpened():
 width = int(cap.get(cv.CAP_PROP_FRAME_WIDTH))
 height = int(cap.get(cv.CAP_PROP_FRAME_HEIGHT))
 fps = cap.get(cv.CAP_PROP_FPS)
-if fps == 0: fps = 30.0
+if fps == 0: fps = 30.0 #
 
-fourcc = cv.VideoWriter_fourcc(*'XVID')
+fourcc = cv.VideoWriter_fourcc(*'XVID') #
 out = None
 is_recording = False
 is_grayscale = False
 
-# 카운트다운 및 셔터 관련 변수
 is_counting_down = False
 countdown_start_time = 0
 shutter_effect_end_time = 0
 
+print(f"저장 위치: {base_dir}")
 print("제어: [Space] 녹화, [Enter] 사진(3초), [f] 흑백 필터, [ESC] 종료")
 
 while True:
-    ret, frame = cap.read()
+    ret, frame = cap.read() #
     if not ret: break
 
     # 흑백 필터 적용
@@ -55,9 +60,9 @@ while True:
                        cv.FONT_HERSHEY_DUPLEX, 5, (255, 255, 255), 10)
         else:
             is_counting_down = False
-            # 상대 경로를 사용하여 파일명 생성
-            file_name = os.path.join(save_path, f"capture_{time.strftime('%Y%m%d_%H%M%S')}.jpg")
-            cv.imwrite(file_name, frame) # 현재 프레임 저장
+            # v3/photo 폴더 안에 사진 저장
+            file_name = os.path.join(photo_save_path, f"capture_{time.strftime('%Y%m%d_%H%M%S')}.jpg")
+            cv.imwrite(file_name, frame)
             print(f"사진 저장 완료: {file_name}")
             shutter_effect_end_time = current_time + 0.1 
 
@@ -67,7 +72,7 @@ while True:
 
     # --- 실시간 UI 표시 ---
     if is_recording:
-        cv.circle(display_img, (width - 40, 40), 15, (0, 0, 255), -1) #
+        cv.circle(display_img, (width - 40, 40), 15, (0, 0, 255), -1) 
         cv.putText(display_img, "RECORDING", (width - 200, 50), cv.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
         if out is not None: out.write(frame)
     else:
@@ -78,25 +83,26 @@ while True:
 
     key = cv.waitKey(1) & 0xFF
 
-    # Enter 키(13): 사진 촬영 시작
-    if key == 13: 
+    if key == 13: # Enter
         if not is_counting_down:
             is_counting_down = True
             countdown_start_time = time.time()
 
-    # Space 키: 녹화 모드 전환
-    elif key == ord(' '):
+    elif key == ord(' '): # Space
         is_recording = not is_recording
         if is_recording:
-            # 녹화 파일도 상대 경로로 저장 가능
-            out = cv.VideoWriter('./output.avi', fourcc, fps, (width, height))
+            # v3/output 폴더 안에 동영상 저장
+            video_file = os.path.join(video_save_path, 'output.avi')
+            out = cv.VideoWriter(video_file, fourcc, fps, (width, height))
+            print(f"녹화 시작: {video_file}")
         else:
             if out: out.release()
+            print("녹화 중지 및 저장 완료")
 
     elif key == ord('f'):
         is_grayscale = not is_grayscale
 
-    elif key == 27: # ESC 종료
+    elif key == 27: # ESC
         break
 
 cap.release()
